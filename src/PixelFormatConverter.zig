@@ -752,10 +752,11 @@ fn conversionId(source_format: PixelFormat, destination_format: PixelFormat) u64
 }
 
 fn getFieldNameFromPixelFormat(comptime source_format: PixelFormat) []const u8 {
-    const enum_fields = std.meta.fields(PixelFormat);
-    inline for (enum_fields) |field| {
-        if (field.value == @intFromEnum(source_format)) {
-            return field.name;
+    const enum_field_names = @typeInfo(PixelFormat).@"enum".field_names;
+    const enum_field_values = @typeInfo(PixelFormat).@"enum".field_values;
+    inline for (enum_field_names, enum_field_values) |field_name, field_value| {
+        if (field_value == @intFromEnum(source_format)) {
+            return field_name;
         }
     }
 
